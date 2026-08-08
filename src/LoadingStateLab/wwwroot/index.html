@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Practice resilient UI states on intentionally bad networks.">
+  <title>Loading State Lab</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    <a href="#top" class="brand"><span>LS</span>Loading State Lab</a>
+    <nav><a href="#lab">Lab</a><a href="#runs">Run log</a><a href="#principles">Principles</a></nav>
+    <span class="warning">● Network sabotage armed</span>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">The unhappy path workshop</p>
+        <h1>Loading is a <em>product state.</em></h1>
+        <p>Break the network on purpose. Compare skeleton screens, streamed partial data, optimistic updates, and honest rollback behavior.</p>
+      </div>
+      <div class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i><b>?</b></div>
+    </section>
+
+    <section class="lab" id="lab">
+      <aside class="controls">
+        <div class="aside-title"><span>01</span><div><small>CONNECTION</small><strong>Choose the damage</strong></div></div>
+        <div id="profiles" class="profiles"></div>
+        <div class="control-group">
+          <label for="failureMode">Failure point</label>
+          <select id="failureMode">
+            <option value="none">No forced failure</option>
+            <option value="request">Before content arrives</option>
+            <option value="midflight">Mid-flight after 2 chunks</option>
+          </select>
+        </div>
+        <label class="rollback-toggle"><input id="forceRollback" type="checkbox"><span></span><div><b>Reject next optimistic update</b><small>Prove that rollback works.</small></div></label>
+        <button id="reloadButton" class="run-button">Run the scenario <span>→</span></button>
+      </aside>
+
+      <div class="preview-column">
+        <div class="preview-bar"><div><i></i><span>PREVIEW / DISCOVER FEED</span></div><b id="connectionBadge">FAST WI-FI</b></div>
+        <div class="preview">
+          <div class="app-header"><span class="mini-brand">Fieldnotes</span><div class="avatar">BI</div></div>
+          <div class="feed-heading"><div><small>CURATED FOR YOU</small><h2>Signals worth keeping.</h2></div><button id="miniReload" aria-label="Reload feed">↻</button></div>
+          <div id="feed" class="feed"></div>
+          <div id="toast" class="toast" role="status"></div>
+        </div>
+      </div>
+
+      <aside class="event-panel">
+        <div class="aside-title"><span>02</span><div><small>STATE MACHINE</small><strong>Watch the transitions</strong></div></div>
+        <div id="events" class="events"><div class="event"><i></i><span><b>idle</b><small>Ready to run a scenario.</small></span></div></div>
+      </aside>
+    </section>
+
+    <section class="runs" id="runs">
+      <div class="section-title"><div><p class="eyebrow">SQLite experiment log</p><h2>What actually happened</h2></div><button id="refreshRuns">Refresh ↻</button></div>
+      <div id="runRows" class="run-rows"><p class="muted">No runs recorded yet.</p></div>
+    </section>
+
+    <section class="principles" id="principles">
+      <p class="eyebrow">Senior defaults</p>
+      <div class="principle-grid">
+        <article><span>01</span><h3>Preserve geometry</h3><p>A skeleton should reserve the final layout, not merely decorate the wait.</p></article>
+        <article><span>02</span><h3>Keep partial success</h3><p>Two loaded records are still useful when the third network chunk fails.</p></article>
+        <article><span>03</span><h3>Rollback visibly</h3><p>Optimistic UI needs a reversible state and an explanation when the server says no.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer><span>Loading State Lab</span><span>C# · ASP.NET Core · SQLite</span></footer>
+  <script src="/app.js" defer></script>
+</body>
+</html>
